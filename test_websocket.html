@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h1>WebSocket Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="messages"></div>
+    
+    <script>
+        const status = document.getElementById('status');
+        const messages = document.getElementById('messages');
+        
+        const ws = new WebSocket('ws://localhost:3001');
+        
+        ws.onopen = () => {
+            status.textContent = 'Connected';
+            status.style.color = 'green';
+            ws.send(JSON.stringify({ 
+                type: 'esp32_register', 
+                esp32_id: 'TEST_ESP32_001',
+                device_type: 'test_device'
+            }));
+        };
+        
+        ws.onmessage = (event) => {
+            messages.innerHTML += '<div>Received: ' + event.data + '</div>';
+        };
+        
+        ws.onerror = (error) => {
+            status.textContent = 'Error: ' + error;
+            status.style.color = 'red';
+        };
+        
+        ws.onclose = (event) => {
+            status.textContent = 'Closed: ' + event.code + ' ' + event.reason;
+            status.style.color = 'red';
+        };
+    </script>
+</body>
+</html>

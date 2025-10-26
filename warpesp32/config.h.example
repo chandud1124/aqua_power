@@ -1,0 +1,39 @@
+#pragma once
+
+// ===== Device Identity =====
+#define DEVICE_ID            "TOP_TANK"        // or "SUMP_TANK"
+#define TOP_DEVICE_IP        "192.168.1.100"  // Static or DHCP reservation (top)
+#define SUMP_DEVICE_IP       "192.168.1.101"  // Static or DHCP reservation (sump)
+
+// ===== WiFi =====
+#define WIFI_SSID            "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD        "YOUR_WIFI_PASSWORD"
+
+// ===== Cloud (optional) =====
+// Example: https://<project>.supabase.co/functions/v1/api
+#define CLOUD_URL            "https://YOUR_BACKEND/functions/v1/api"
+#define API_KEY              "api_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" // 64-hex
+#define HMAC_SECRET          "hmac_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" // 64-hex
+
+// ===== Pins (Top Tank) =====
+#define TOP_TRIG_PIN         5
+#define TOP_ECHO_PIN         18
+// Manual sensor contact inputs (HIGH = water present). Use INPUT_PULLDOWN or INPUT_PULLUP as wired
+#define TOP_LVL_25_PIN       32
+#define TOP_LVL_50_PIN       33
+#define TOP_LVL_75_PIN       25
+#define TOP_LVL_90_PIN       26
+
+// ===== Pins (Sump Tank) =====
+#define SUMP_FLOAT_PIN       27     // Float switch (active HIGH = water present)
+#define SUMP_RELAY_PIN       14     // Motor relay
+#define SUMP_BUZZER_PIN      15     // Optional buzzer
+
+// ===== Control thresholds (Top Tank uses manual contacts only) =====
+#define AUTO_START_LEVEL_MANUAL   25   // start when below this manual level (% bucket)
+#define AUTO_STOP_LEVEL_MANUAL    90   // stop when at/above this manual level (% bucket)
+
+// ===== Safety =====
+#define MAX_MOTOR_RUNTIME_SEC     3600 // 60 minutes
+#define COMMAND_PORT_HTTP         80   // Sump HTTP server
+#define UDP_PORT                  4210
